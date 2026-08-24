@@ -1,0 +1,15 @@
+[package]
+name = "intent"
+version = "0.2.1"
+edition = "2021"
+description = "Context-based tokenizer and live typo-corrector for the command line"
+license = "MIT"
+
+[dependencies]
+crossterm = "0.28"
+unicode-width = "0.2"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
