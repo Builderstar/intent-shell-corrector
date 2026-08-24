@@ -20,7 +20,7 @@ subcommands, `-it` against exec's flags, `emaol` against the *actual container
 names on this machine*, and `/bid/bas` segment-by-segment against the real
 filesystem.
 
-A single static Rust binary (~700 KB, no runtime deps). Works in **bash, zsh,
+A single Rust executable (~700 KB). Works in **bash, zsh,
 and fish** via their native line editors — same portability philosophy as
 tmux/fzf — plus a built-in standalone editor/REPL for everything else.
 
@@ -170,6 +170,14 @@ intent doctor                     diagnose setup, providers, cache, learning
   evaluation, safety model)
 - `TESTING.md` — field-testing checklist for real-world validation
 
+## Local data and privacy
+
+`intent` reads local shell history, executable names, filesystem entries, Git
+branches, Docker resources, systemd units, and SSH host aliases to build its
+correction vocabulary. It does not send that data to a network service. Cache,
+history, and learning data are stored under `~/.cache/intent` and
+`~/.local/share/intent`; remove those directories to reset local state.
+
 ## Honest caveats
 
 - **Enter-correction executes what it corrected.** Thresholds are
@@ -194,3 +202,7 @@ src/engine.rs      context analysis, correction, completion
 src/editor.rs      raw-mode interactive editor (crossterm)
 src/shell.rs       bash/zsh/fish integration snippets
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
